@@ -1,0 +1,222 @@
+:host {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #1d1f24);
+  --ink: light-dark(#1b1d22, #eceef2);
+  --ink-secondary: light-dark(#5a606b, #a5abb7);
+  --rule: light-dark(#dcdfe5, #363a43);
+  --pressed: light-dark(#eceef2, #2c3038);
+  --mark: light-dark(#c2136b, #ff6fb0);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none;
+}
+
+.frame {
+  position: fixed;
+  outline: 2px solid var(--mark);
+  background: color-mix(in srgb, var(--mark) 12%, transparent);
+}
+
+.panel {
+  position: fixed;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+  font:
+    13px / 1.45 system-ui,
+    sans-serif;
+  text-align: left;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.panel[data-side="right"] {
+  right: 16px;
+}
+
+.panel[data-side="left"] {
+  left: 16px;
+}
+
+header,
+footer {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  align-items: center;
+  padding: 8px;
+}
+
+header {
+  border-bottom: 1px solid var(--rule);
+}
+
+footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+}
+
+button,
+select {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 1px;
+}
+
+.tab,
+.tool,
+select {
+  padding: 4px 8px;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--pressed);
+  font-weight: 600;
+}
+
+.tool,
+select {
+  border-color: var(--rule);
+}
+
+select {
+  background: var(--paper);
+}
+
+header .tool {
+  margin-left: auto;
+}
+
+button:hover {
+  background: var(--pressed);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+}
+
+h2 {
+  font:
+    600 14px / 1.35 ui-monospace,
+    monospace;
+  color: var(--mark);
+  overflow-wrap: anywhere;
+}
+
+ul + h2 {
+  margin-top: 16px;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-secondary);
+}
+
+.hint .tool {
+  color: var(--ink);
+}
+
+dl,
+ul {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.exports {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+dt,
+.count {
+  flex: none;
+  color: var(--ink-secondary);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.value {
+  padding: 2px 6px;
+  margin-right: -6px;
+  font:
+    12px / 1.45 ui-monospace,
+    monospace;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+li .value {
+  margin: 0 0 0 -6px;
+  text-align: left;
+}
+
+.failed {
+  color: var(--mark);
+  font-weight: 600;
+}
+
+.fixed {
+  color: var(--ink-secondary);
+  text-align: right;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border: 1px solid var(--ink-secondary);
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--swatch), var(--swatch)),
+    repeating-conic-gradient(#bbbbbb 0 25%, #ffffff 0 50%) 0 0 / 8px 8px;
+  vertical-align: -2px;
+}
+
+.status {
+  flex: none;
+  min-height: 27px;
+  padding: 4px 12px;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}

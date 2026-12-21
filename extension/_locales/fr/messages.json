@@ -1,0 +1,153 @@
+{
+  "extensionName": {
+    "message": "styleloupe"
+  },
+  "extensionDescription": {
+    "message": "Affiche les couleurs, polices et espacements d'une page en un clic."
+  },
+  "actionTitle": {
+    "message": "Inspecter le style de cette page"
+  },
+  "languageCode": {
+    "message": "fr"
+  },
+  "blockedTitle": {
+    "message": "Cette page ne peut pas être inspectée"
+  },
+  "blockedText": {
+    "message": "Chrome ne laisse pas les extensions lire ses propres pages, le Chrome Web Store ou certains fichiers protégés. Ouvrez un site web, puis cliquez à nouveau sur l'icône."
+  },
+  "elementView": {
+    "message": "Élément"
+  },
+  "pageView": {
+    "message": "Page"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "moveLeft": {
+    "message": "Déplacer à gauche"
+  },
+  "moveRight": {
+    "message": "Déplacer à droite"
+  },
+  "colorFormat": {
+    "message": "Format des couleurs"
+  },
+  "hoverHint": {
+    "message": "Survolez un élément, puis cliquez pour le figer."
+  },
+  "clickHint": {
+    "message": "Cliquez pour figer cet élément."
+  },
+  "unfreeze": {
+    "message": "Libérer"
+  },
+  "copyHint": {
+    "message": "Cliquez sur une valeur pour la copier."
+  },
+  "copied": {
+    "message": "Copié : $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyFailed": {
+    "message": "La copie a échoué."
+  },
+  "font": {
+    "message": "Police utilisée"
+  },
+  "fontUncertain": {
+    "message": "$NAME$ (incertain)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "fontUnknown": {
+    "message": "Police par défaut du navigateur"
+  },
+  "size": {
+    "message": "Taille"
+  },
+  "weight": {
+    "message": "Graisse"
+  },
+  "lineHeight": {
+    "message": "Interligne"
+  },
+  "textColor": {
+    "message": "Couleur du texte"
+  },
+  "backgroundColor": {
+    "message": "Fond"
+  },
+  "transparent": {
+    "message": "transparent"
+  },
+  "margin": {
+    "message": "Marges"
+  },
+  "padding": {
+    "message": "Padding"
+  },
+  "radius": {
+    "message": "Arrondis"
+  },
+  "contrast": {
+    "message": "Contraste"
+  },
+  "contrastPassed": {
+    "message": "$RATIO$, WCAG $LEVEL$",
+    "placeholders": {
+      "ratio": {
+        "content": "$1"
+      },
+      "level": {
+        "content": "$2"
+      }
+    }
+  },
+  "contrastFailed": {
+    "message": "$RATIO$, sous le niveau WCAG AA",
+    "placeholders": {
+      "ratio": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastUndetermined": {
+    "message": "indéterminé"
+  },
+  "contrastNoText": {
+    "message": "aucun texte dans cet élément"
+  },
+  "colors": {
+    "message": "Couleurs"
+  },
+  "fonts": {
+    "message": "Polices"
+  },
+  "copyCss": {
+    "message": "Copier en CSS"
+  },
+  "copyJson": {
+    "message": "Copier en JSON"
+  },
+  "usageCount": {
+    "message": "Éléments qui l'utilisent : $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "incompletePage": {
+    "message": "Page très grande : seuls les 20 000 premiers éléments ont été lus."
+  }
+}

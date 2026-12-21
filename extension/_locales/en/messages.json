@@ -1,0 +1,153 @@
+{
+  "extensionName": {
+    "message": "styleloupe"
+  },
+  "extensionDescription": {
+    "message": "Shows the colors, fonts and spacing of a page in one click."
+  },
+  "actionTitle": {
+    "message": "Inspect the style of this page"
+  },
+  "languageCode": {
+    "message": "en"
+  },
+  "blockedTitle": {
+    "message": "This page cannot be inspected"
+  },
+  "blockedText": {
+    "message": "Chrome does not let extensions read its own pages, the Chrome Web Store or some protected files. Open a website, then click the icon again."
+  },
+  "elementView": {
+    "message": "Element"
+  },
+  "pageView": {
+    "message": "Page"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "moveLeft": {
+    "message": "Move to the left"
+  },
+  "moveRight": {
+    "message": "Move to the right"
+  },
+  "colorFormat": {
+    "message": "Color format"
+  },
+  "hoverHint": {
+    "message": "Point at an element, then click to freeze it."
+  },
+  "clickHint": {
+    "message": "Click to freeze this element."
+  },
+  "unfreeze": {
+    "message": "Unfreeze"
+  },
+  "copyHint": {
+    "message": "Click a value to copy it."
+  },
+  "copied": {
+    "message": "Copied: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyFailed": {
+    "message": "The copy failed."
+  },
+  "font": {
+    "message": "Font used"
+  },
+  "fontUncertain": {
+    "message": "$NAME$ (not certain)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "fontUnknown": {
+    "message": "Default browser font"
+  },
+  "size": {
+    "message": "Size"
+  },
+  "weight": {
+    "message": "Weight"
+  },
+  "lineHeight": {
+    "message": "Line height"
+  },
+  "textColor": {
+    "message": "Text color"
+  },
+  "backgroundColor": {
+    "message": "Background"
+  },
+  "transparent": {
+    "message": "transparent"
+  },
+  "margin": {
+    "message": "Margin"
+  },
+  "padding": {
+    "message": "Padding"
+  },
+  "radius": {
+    "message": "Corner radius"
+  },
+  "contrast": {
+    "message": "Contrast"
+  },
+  "contrastPassed": {
+    "message": "$RATIO$, WCAG $LEVEL$",
+    "placeholders": {
+      "ratio": {
+        "content": "$1"
+      },
+      "level": {
+        "content": "$2"
+      }
+    }
+  },
+  "contrastFailed": {
+    "message": "$RATIO$, below WCAG AA",
+    "placeholders": {
+      "ratio": {
+        "content": "$1"
+      }
+    }
+  },
+  "contrastUndetermined": {
+    "message": "undetermined"
+  },
+  "contrastNoText": {
+    "message": "no text in this element"
+  },
+  "colors": {
+    "message": "Colors"
+  },
+  "fonts": {
+    "message": "Fonts"
+  },
+  "copyCss": {
+    "message": "Copy as CSS"
+  },
+  "copyJson": {
+    "message": "Copy as JSON"
+  },
+  "usageCount": {
+    "message": "Elements using it: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "incompletePage": {
+    "message": "Very large page: only the first 20,000 elements were read."
+  }
+}
