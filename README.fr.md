@@ -6,6 +6,8 @@ styleloupe est une extension Chrome qui montre les couleurs, polices et espaceme
 
 ![Le panneau de styleloupe à côté d'un titre de page encadré](docs/panel.png)
 
+Page montrée : [Typography](https://en.wikipedia.org/wiki/Typography) sur Wikipédia, texte sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+
 ## Installation
 
 Il faut Chrome 127 ou plus récent.

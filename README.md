@@ -6,6 +6,8 @@ styleloupe is a Chrome extension that shows the colors, fonts and spacing of a p
 
 ![The styleloupe panel next to an outlined page title](docs/panel.png)
 
+Page shown: [Typography](https://en.wikipedia.org/wiki/Typography) on Wikipedia, text under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Installation
 
 Chrome 127 or later is required.
