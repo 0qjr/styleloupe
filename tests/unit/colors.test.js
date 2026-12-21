@@ -56,6 +56,9 @@ test("a transparent color is blended with the color behind it", () => {
   assert.deepEqual(toPlainValue(placeOver(color(0, 0, 0, 0.5), WHITE)), color(128, 128, 128));
   assert.deepEqual(toPlainValue(placeOver(color(9, 9, 9, 0), WHITE)), WHITE);
   assert.equal(placeOver(color(0, 0, 0, 0), color(0, 0, 0, 0)).alpha, 0);
+  for (const alpha of [0.1, 0.3, 0.7, 0.9]) {
+    assert.equal(placeOver(color(0, 0, 0, alpha), WHITE).alpha, 1);
+  }
 });
 
 test("contrast matches the WCAG reference values", () => {

@@ -34,6 +34,29 @@ const CASES = [
       <p style="position: relative">${"Text ".repeat(14)}</p></div>`,
     "undetermined",
   ],
+  [
+    "decorative line under the text",
+    `<style>p::after { content: ""; position: absolute; inset: auto 0 0 0; height: 2px; background: red }
+      </style><p style="position: relative; padding: 10px 0">Text</p>`,
+    "21:1, WCAG AAA",
+  ],
+  [
+    "decoration that ignores the pointer",
+    `<div style="position: absolute; inset: 0; background: #000; pointer-events: none"></div>
+      <p style="position: relative">Text</p>`,
+    "undetermined",
+  ],
+  [
+    "shortened text",
+    `<p style="width: 80px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">
+      ${"Text ".repeat(20)}</p>`,
+    "21:1, WCAG AAA",
+  ],
+  [
+    "table row background",
+    `<table><tr style="background: #000"><td><p style="color: #fff">Text</p></td></tr></table>`,
+    "21:1, WCAG AAA",
+  ],
   ["text clipped background", `<p style="background-clip: text">Text</p>`, "undetermined"],
   ["no text", `<p style="height: 40px"></p>`, "no text in this element"],
 ];

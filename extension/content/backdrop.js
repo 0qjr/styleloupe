@@ -12,7 +12,9 @@ function findBackdrop(element) {
   if (hasVisualEffect(element)) {
     return null;
   }
-  const colors = listSamplePoints(element).map(([x, y]) => findColorBehind(element, x, y));
+  const colors = listSamplePoints(element)
+    .filter(([x, y]) => isVisibleAt(element, x, y))
+    .map(([x, y]) => findColorBehind(element, x, y));
   const isUniform = new Set(colors.map((color) => color && formatHex(color))).size === 1;
   return isUniform ? colors[0] : null;
 }
@@ -49,6 +51,10 @@ function listSamplePoints(element) {
   );
 }
 
+function isVisibleAt(element, x, y) {
+  return element.getRootNode().elementsFromPoint(x, y).includes(element);
+}
+
 function findColorBehind(element, x, y) {
   const layers = listLayersBehind(element, x, y);
   if (!layers) {
@@ -56,7 +62,7 @@ function findColorBehind(element, x, y) {
   }
   let color = { red: 0, green: 0, blue: 0, alpha: 0 };
   for (const layer of layers) {
-    if (isPicture(layer)) {
+    if (isPictureAt(layer, x, y)) {
       return null;
     }
     color = placeOver(color, parseColor(getComputedStyle(layer).backgroundColor));
@@ -75,13 +81,25 @@ function listLayersBehind(element, x, y) {
     if (position < 0) {
       return null;
     }
-    for (const layer of stack.slice(position)) {
+    for (const layer of stack.slice(position).flatMap(addTableParts)) {
       layers.add(layer);
     }
   }
-  return hasUnreachableBackground(element, layers)
+  return hasUnreachableBackground(element, layers) || hasUntouchableDecoration(element, x, y)
     ? null
     : [...layers, document.body, document.documentElement].filter(isFirstOccurrence);
+}
+
+function addTableParts(element) {
+  const layers = [element];
+  if (getComputedStyle(element).display === "table-cell") {
+    let part = element.parentElement;
+    while (part && getComputedStyle(part).display.startsWith("table-")) {
+      layers.push(part);
+      part = part.parentElement;
+    }
+  }
+  return layers;
 }
 
 function isFirstOccurrence(item, index, items) {
@@ -98,25 +116,79 @@ function hasUnreachableBackground(element, layers) {
   return false;
 }
 
+function hasUntouchableDecoration(element, x, y) {
+  for (let current = element; current; current = current.getRootNode().host) {
+    for (const candidate of current.getRootNode().querySelectorAll("*")) {
+      if (isUntouchableDecoration(candidate, x, y)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function isUntouchableDecoration(element, x, y) {
+  if (!contains(element.getBoundingClientRect(), x, y)) {
+    return false;
+  }
+  const style = getComputedStyle(element);
+  return (
+    style.pointerEvents === "none" &&
+    element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+    (hasBackground(style) || isPictureAt(element, x, y))
+  );
+}
+
+function contains({ left, top, right, bottom }, x, y) {
+  return x >= left && x <= right && y >= top && y <= bottom;
+}
+
 function hasBackground(style) {
   return style.backgroundImage !== "none" || parseColor(style.backgroundColor).alpha > 0;
 }
 
-function isPicture(element) {
+function isPictureAt(element, x, y) {
   const style = getComputedStyle(element);
   return (
     PICTURE_ELEMENTS.has(element.tagName) ||
     style.backgroundImage !== "none" ||
     style.backdropFilter !== "none" ||
-    PSEUDO_ELEMENTS.some((pseudoElement) => hasPaintedPseudoElement(element, pseudoElement))
+    PSEUDO_ELEMENTS.some((pseudoElement) => isPaintedAt(element, pseudoElement, x, y))
   );
 }
 
-function hasPaintedPseudoElement(element, pseudoElement) {
+function isPaintedAt(element, pseudoElement, x, y) {
   const style = getComputedStyle(element, pseudoElement);
   const isGenerated = style.content !== "none" && style.content !== "normal";
   const isOverlay = style.position === "absolute" || style.position === "fixed";
-  return isGenerated && isOverlay && hasBackground(style);
+  if (!isGenerated || !isOverlay || !hasBackground(style)) {
+    return false;
+  }
+  const area = locatePseudoElement(element, style);
+  return area === null || contains(area, x, y);
+}
+
+function locatePseudoElement(element, style) {
+  const isPlacedInElement =
+    style.position === "absolute" &&
+    style.transform === "none" &&
+    getComputedStyle(element).position !== "static";
+  if (!isPlacedInElement) {
+    return null;
+  }
+  const parent = element.getBoundingClientRect();
+  const left = parent.left + element.clientLeft + Number.parseFloat(style.left);
+  const top = parent.top + element.clientTop + Number.parseFloat(style.top);
+  return {
+    left,
+    top,
+    right: left + sumLengths(style, ["width", "paddingLeft", "paddingRight"]),
+    bottom: top + sumLengths(style, ["height", "paddingTop", "paddingBottom"]),
+  };
+}
+
+function sumLengths(style, properties) {
+  return properties.reduce((total, property) => total + Number.parseFloat(style[property]), 0);
 }
 
 function usesDarkCanvas() {

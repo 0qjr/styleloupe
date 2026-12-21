@@ -196,6 +196,7 @@ li .value {
 }
 
 .fixed {
+  padding: 2px 0;
   color: var(--ink-secondary);
   text-align: right;
 }

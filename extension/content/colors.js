@@ -73,7 +73,7 @@ function findHue(red, green, blue, highest, range) {
 }
 
 function placeOver(front, back) {
-  const alpha = front.alpha + back.alpha * (1 - front.alpha);
+  const alpha = 1 - (1 - front.alpha) * (1 - back.alpha);
   if (alpha === 0) {
     return { red: 0, green: 0, blue: 0, alpha: 0 };
   }
