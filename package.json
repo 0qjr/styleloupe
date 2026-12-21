@@ -1,0 +1,22 @@
+{
+  "name": "styleloupe",
+  "version": "0.1.0",
+  "description": "Chrome extension that shows the colors, fonts and spacing of a page",
+  "license": "MIT",
+  "author": "0qjr",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1"
+  }
+}
