@@ -55,6 +55,9 @@
       }
     }
   },
+  "paletteCopied": {
+    "message": "Palette copied"
+  },
   "copyFailed": {
     "message": "The copy failed."
   },

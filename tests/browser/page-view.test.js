@@ -26,6 +26,7 @@ test("the palette is copied as CSS and JSON", async ({ openPage, loupe, context 
 
   await loupe.clickButton(page, "Copy as CSS");
   expect((await readClipboard()).replaceAll("\r", "")).toContain(":root {\n  --color-1: #222222;");
+  expect((await loupe.readPanel(".status"))[0].text).toBe("Palette copied");
   await loupe.clickButton(page, "Copy as JSON");
   expect(JSON.parse(await readClipboard()).colors[2]).toEqual({ value: "#fafafa", count: 1 });
 });

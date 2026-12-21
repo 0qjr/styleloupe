@@ -26,6 +26,7 @@ function startInspection(panelStyle, preferences) {
   const handlers = {
     close,
     copy,
+    copyPalette,
     showElementView: () => update({ view: "element" }),
     showPageView: () => update({ view: "page" }),
     unfreeze: () => update({ isFrozen: false }),
@@ -46,7 +47,7 @@ function startInspection(panelStyle, preferences) {
   function renderView() {
     const { colorFormat } = state.preferences;
     if (state.view === "page") {
-      return renderPageView(describePage(panel.host), colorFormat, copy);
+      return renderPageView(describePage(panel.host), colorFormat, handlers);
     }
     const description = state.element ? describeElement(state.element) : null;
     return renderElementView(description, state.isFrozen, colorFormat, handlers);
@@ -63,11 +64,15 @@ function startInspection(panelStyle, preferences) {
   }
 
   function copy(text) {
-    const isCopied = copyText(text);
-    const [firstLine] = text.split("\n");
-    panel.status.textContent = isCopied
-      ? translate("copied", text === firstLine ? shorten(text) : shorten(firstLine))
-      : translate("copyFailed");
+    showCopyResult(copyText(text), translate("copied", shorten(text)));
+  }
+
+  function copyPalette(text) {
+    showCopyResult(copyText(text), translate("paletteCopied"));
+  }
+
+  function showCopyResult(isCopied, message) {
+    panel.status.textContent = isCopied ? message : translate("copyFailed");
   }
 
   function hover(event) {

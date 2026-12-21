@@ -190,15 +190,17 @@ function createContrastValue({ state, ratio, level }, copy) {
   return button;
 }
 
-function renderPageView(page, colorFormat, copy) {
+function renderPageView(page, colorFormat, { copy, copyPalette }) {
   const notice = createNode("p", { className: "hint", textContent: translate("incompletePage") });
   return [
     ...(page.isComplete ? [] : [notice]),
     createNode("h2", { textContent: translate("colors") }),
     createNode("div", { className: "exports" }, [
-      createButton("tool", translate("copyCss"), () => copy(exportAsCss(page.colors, colorFormat))),
+      createButton("tool", translate("copyCss"), () =>
+        copyPalette(exportAsCss(page.colors, colorFormat)),
+      ),
       createButton("tool", translate("copyJson"), () =>
-        copy(exportAsJson(page.colors, colorFormat)),
+        copyPalette(exportAsJson(page.colors, colorFormat)),
       ),
     ]),
     createList(page.colors, ({ color }) => createColorValue(color, colorFormat, copy)),
